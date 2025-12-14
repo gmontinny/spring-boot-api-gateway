@@ -1,0 +1,14 @@
+services:
+  eureka-server:
+    build: ./eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - JAVA_OPTS=-Xms256m -Xmx512m
+    networks:
+      - ead-net
+
+networks:
+  ead-net:
+    driver: bridge

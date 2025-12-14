@@ -1,0 +1,56 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: authuser
+  datasource:
+    url: jdbc:h2:mem:authuserdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health,info
+    endpoint:
+      health:
+        show-details: when_authorized
+
+
+ead:
+  api:
+    url:
+      # URL do serviço Course para ambientes de desenvolvimento.
+      # Você pode alternar para o gateway usando: http://localhost:8080/course
+      course: http://localhost:8082
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+# Desativa integração HAL no Springdoc (consistência com a remoção do HATEOAS)
+springdoc:
+  hal:
+    enabled: false
+
+
+
+
